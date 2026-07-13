@@ -1,0 +1,373 @@
+/* ============================================================
+   InvestiQ — Features CSS
+   New components: trending, risk meter, compare, watchlist, print
+   ============================================================ */
+
+/* ── Trending Chips ─────────────────────────────────────────── */
+.trending-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  max-width: 700px;
+  width: 100%;
+}
+
+.trending-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.trending-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.trending-chip {
+  --chip-color: #8b5cf6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--chip-color) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chip-color) 30%, transparent);
+  color: color-mix(in srgb, var(--chip-color) 85%, var(--text-secondary));
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-smooth);
+  white-space: nowrap;
+}
+
+.trending-chip:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--chip-color) 18%, transparent);
+  border-color: color-mix(in srgb, var(--chip-color) 60%, transparent);
+  color: var(--chip-color);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--chip-color) 35%, transparent);
+}
+
+.trending-chip:active:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.trending-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Risk Meter ─────────────────────────────────────────────── */
+.risk-meter-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.risk-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 160px;
+  margin-top: -4px;
+}
+
+/* ── Sidebar Search Input ───────────────────────────────────── */
+.sidebar-search-input {
+  width: 100%;
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.sidebar-search-input:focus {
+  border-color: var(--border-focus);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+/* ── History Items Container ────────────────────────────────── */
+.history-items-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 2.5rem 1rem;
+}
+
+.empty-icon {
+  font-size: 2.8rem;
+  animation: float 3s ease-in-out infinite;
+  display: block;
+}
+
+/* ── Sidebar Footer ─────────────────────────────────────────── */
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+/* ── Compare Overlay ────────────────────────────────────────── */
+.compare-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 3, 15, 0.88);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+}
+
+.compare-panel {
+  width: 100%;
+  max-width: 1100px;
+  background: linear-gradient(180deg, rgba(5, 3, 22, 0.97), rgba(8, 4, 28, 0.94));
+  border: 1px rgba(5, 3, 22, 0.97);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(124, 58, 237, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.08), transparent);
+}
+.compare-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 2.5rem;
+  align-items: center;
+}
+
+.compare-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 680px;
+  flex-wrap: wrap;
+}
+
+.compare-input-group {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.compare-input-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.compare-vs-divider {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+  margin-top: 1.4rem;
+}
+
+.compare-start-btn {
+  padding: 0.75rem 2.5rem;
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6, #06b6d4);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-smooth);
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.4);
+}
+
+.compare-start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(124, 58, 237, 0.55);
+}
+
+.compare-results {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  min-height: 400px;
+}
+
+.compare-col {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  max-height: 75vh;
+}
+
+.compare-col-header {
+  padding: 0.75rem 1rem;
+  background: rgba(139, 92, 246, 0.06);
+  border: 1px solid;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.compare-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 0.5rem;
+  gap: 0.5rem;
+}
+
+.compare-divider-line {
+  flex: 1;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+}
+
+.compare-divider-badge {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-primary);
+  flex-shrink: 0;
+}
+
+/* ── Print / PDF Export ─────────────────────────────────────── */
+@media print {
+  /* Hide everything except report */
+  .history-sidebar,
+  .hamburger-toggle,
+  .export-btn,
+  .search-hero-wrapper,
+  .streaming-progress-container,
+  .error-callout,
+  .ParticleBackground,
+  canvas,
+  header,
+  .compare-overlay,
+  .actions-row button,
+  .sidebar-footer,
+  #compare-mode-btn,
+  button[title="Re-run analysis with fresh data"],
+  button[title*="Watchlist"] {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  .app-container {
+    display: block !important;
+  }
+
+  .main-content {
+    margin: 0 !important;
+    padding: 1rem !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ── Vibrant Button Styles ────────────────────────────────── */
+.btn-vibrant {
+  padding: 0.65rem 1.4rem;
+  border-radius: 12px;
+  /* Force dark text */
+  * {
+    color: #111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .verdict-badge {
+    border: 2px solid currentColor !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-8px); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}

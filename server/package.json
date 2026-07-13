@@ -1,0 +1,22 @@
+{
+  "name": "investment-agent-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI Investment Research Agent - Backend",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/groq": "^0.1.2",
+    "@langchain/langgraph": "^0.2.0",
+    "@tavily/core": "^0.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.0.0",
+    "zod": "^3.23.0"
+  }
+}
