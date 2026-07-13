@@ -4,6 +4,12 @@ A full-stack, multi-agent investment analysis pipeline that researches any compa
 
 This application is built using **React** (frontend), **Express/Node.js** (backend), and **LangGraph.js StateGraph** (AI orchestration).
 
+## 🚀 Live Deployment
+
+* **Frontend App (Netlify):** [https://enchanting-syrniki-04e1ed.netlify.app/](https://enchanting-syrniki-04e1ed.netlify.app/)
+* **Backend API (Render):** [https://minevera-capital.onrender.com/](https://minevera-capital.onrender.com/)
+* **Backend Health Check:** [https://minevera-capital.onrender.com/api/health](https://minevera-capital.onrender.com/api/health)
+
 ---
 
 ## Architecture Diagram
